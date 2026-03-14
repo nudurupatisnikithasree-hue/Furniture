@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Indie Decor | Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#111;
+      color:#fff;
+    }
+    .login-container{
+      background:#1a1a1a;
+      padding:30px 35px;
+      border-radius:12px;
+      width:100%;
+      max-width:380px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.4);
+    }
+    .login-container h2{
+      text-align:center;
+      margin-bottom:20px;
+      font-size:24px;
+    }
+    .login-container label{
+      font-size:14px;
+      display:block;
+      margin-bottom:6px;
+    }
+    .login-container input{
+      width:100%;
+      padding:8px 10px;
+      border-radius:6px;
+      border:1px solid #444;
+      outline:none;
+      margin-bottom:14px;
+      background:#111;
+      color:#fff;
+    }
+    .login-container button{
+      width:100%;
+      padding:10px;
+      border:none;
+      background:#c9a959;
+      color:#111;
+      font-weight:600;
+      border-radius:6px;
+      cursor:pointer;
+      margin-top:4px;
+    }
+    .login-container button:hover{
+      opacity:0.9;
+    }
+    .login-container small{
+      display:block;
+      text-align:center;
+      margin-top:10px;
+      font-size:12px;
+      color:#bbb;
+    }
+    .error{
+      font-size:12px;
+      color:#ff4d4f;
+      margin-bottom:6px;
+      min-height:14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Indie Decor Login</h2>
+    <div id="loginError" class="error"></div>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="you@example.com">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button onclick="handleLogin()">Login</button>
+    <small>You can use any email and password to continue.</small>
+  </div>
+
+  <script>
+    // If already logged in, go straight to main page
+    if(localStorage.getItem("isLoggedIn") === "true"){
+      window.location.href = "index.html"; // change if your main file has another name
+    }
+
+    function handleLogin(){
+      const email = document.getElementById("email").value.trim();
+      const pass  = document.getElementById("password").value.trim();
+      const errEl = document.getElementById("loginError");
+
+      if(email === "" || pass === ""){
+        errEl.textContent = "Please enter both email and password.";
+        return;
+      }
+
+      // Demo login: just mark as logged in in localStorage
+      localStorage.setItem("isLoggedIn","true");
+      localStorage.setItem("loggedInEmail", email);
+
+      window.location.href = "index.html"; // redirect to your main page
+    }
+  </script>
+</body>
+</html>

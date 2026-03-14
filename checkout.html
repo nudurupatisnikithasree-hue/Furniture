@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Indie Decor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#f8f6f3;
+}
+
+.container{
+  max-width:600px;
+  margin:60px auto;
+  background:#fff;
+  padding:40px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  margin-bottom:30px;
+}
+
+input, select{
+  width:100%;
+  padding:12px;
+  margin-bottom:20px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#111;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+}
+
+button:hover{
+  background:#c9a959;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Checkout</h2>
+
+  <form onsubmit="placeOrder(event)">
+    <input type="text" placeholder="Full Name" required>
+    <input type="text" placeholder="Address" required>
+    <input type="tel" placeholder="Phone Number" required>
+
+    <select required>
+      <option value="">Select Payment Method</option>
+      <option>Credit / Debit Card</option>
+      <option>UPI</option>
+      <option>Cash on Delivery</option>
+    </select>
+
+    <button type="submit">Place Order</button>
+  </form>
+</div>
+
+<script>
+function placeOrder(e){
+  e.preventDefault();
+  alert("Payment Successful! 🎉 Order Confirmed.");
+  localStorage.removeItem("cart");
+  window.location.href = "index.html"; 
+}
+</script>
+
+</body>
+</html>

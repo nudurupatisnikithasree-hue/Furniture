@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ComfortHome - Decor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+
+/* THEME VARIABLES */
+:root{
+  --bg-light:#fafafa;
+  --bg-dark:#0f0f0f;
+  --text-light:#222222;
+  --text-dark:#f5f5f5;
+  --muted-light:#666666;
+  --muted-dark:#bbbbbb;
+}
+
+/* BASE */
+body{
+  font-family:system-ui;
+  background:var(--bg-light);
+  color:var(--text-light);
+  transition:.3s;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  background:#111;
+  color:#ffffff;
+}
+.count{color:#c9a959;font-weight:bold;margin-left:5px;}
+.theme-toggle{cursor:pointer;margin-left:15px;font-size:18px;}
+
+/* FILTER BUTTON MOBILE */
+.filter-toggle{
+  display:none;
+  background:#111;
+  color:#fff;
+  padding:8px 16px;
+  border:none;
+  cursor:pointer;
+  margin-bottom:15px;
+}
+
+/* SIDEBAR */
+.filter-sidebar{
+  width:260px;
+  background:#fff;
+  color:var(--text-light);
+  padding:20px;
+  border-radius:10px;
+  border:1px solid #eee;
+  transition:.3s;
+  height:fit-content;
+}
+.filter-sidebar input,
+.filter-sidebar select{
+  background:#fff;
+  color:var(--text-light);
+  border:1px solid #ddd;
+}
+
+/* FIX CHECKBOX SIZE */
+.checkbox-group input[type="checkbox"]{
+  width:16px;
+  height:16px;
+  accent-color:#c9a959;
+  cursor:pointer;
+}
+
+/* LAYOUT */
+.layout{display:flex;gap:30px;}
+
+.filter-group{margin-bottom:15px;}
+.filter-group h4{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+}
+.filter-group-content{display:none;margin-top:8px;}
+.filter-group.active .filter-group-content{display:block;}
+
+.checkbox-group label{
+  display:flex;
+  gap:6px;
+  font-size:14px;
+  margin-bottom:5px;
+  cursor:pointer;
+  padding:4px 6px;
+  border-radius:6px;
+  transition:.2s;
+}
+.checkbox-group label:hover{background:#f2f2f2;}
+
+.filter-group input,
+.filter-group select{
+  width:100%;
+  padding:6px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+
+/* PRODUCT COUNT */
+.product-count{
+  margin-bottom:15px;
+  font-weight:600;
+  color:var(--muted-light);
+}
+
+/* PRODUCT GRID */
+.product-grid{
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:24px;
+}
+
+.product-card{
+  background:#fff;
+  color:var(--text-light);
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid #eee;
+  display:flex;
+  flex-direction:column;
+  transition:.2s;
+  position:relative;
+}
+.product-card:hover{
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  transform:translateY(-3px);
+}
+
+.badge{
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:#c9a959;
+  color:white;
+  font-size:12px;
+  padding:4px 8px;
+  border-radius:20px;
+}
+.badge.sale{background:#eac7c6;}
+.badge.new{background:#bad0bb;}
+
+.product-image{
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+}
+
+.product-body{
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
+}
+
+.product-name{
+  font-weight:600;
+  text-transform:uppercase;
+  font-size:14px;
+}
+
+.product-footer{
+  padding:0 14px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* buttons inside footer */
+.product-footer .actions{
+  display:flex;
+  gap:8px;
+}
+
+.product-footer .actions button{
+  padding:6px 10px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+  font-size:12px;
+  background:#111;
+  color:#fff;
+}
+
+.product-footer .actions button:nth-child(2){
+  background:#c9a959;
+}
+
+.price-main{
+  font-size:18px;
+  font-weight:700;
+}
+
+/* DARK MODE */
+body.dark{
+  background:var(--bg-dark);
+  color:var(--text-dark);
+}
+
+body.dark .navbar{
+  background:#000;
+  color:var(--text-dark);
+}
+
+body.dark .filter-sidebar{
+  background:#1a1a1a;
+  color:var(--text-dark);
+  border-color:#333;
+}
+body.dark .filter-sidebar input,
+body.dark .filter-sidebar select{
+  background:#1f1f1f;
+  color:var(--text-dark);
+  border-color:#444;
+}
+
+body.dark .product-card{
+  background:#1a1a1a;
+  color:var(--text-dark);
+  border-color:#333;
+}
+
+body.dark .checkbox-group label:hover{
+  background:#2a2a2a;
+}
+
+body.dark .product-count{
+  color:var(--muted-dark);
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .layout{flex-direction:column;}
+  .filter-sidebar{
+    position:fixed;
+    top:0;
+    left:-300px;
+    height:100%;
+    z-index:1000;
+    overflow:auto;
+  }
+  .filter-sidebar.active{left:0;}
+  .filter-toggle{display:inline-block;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h2>INDIE DECOR</h2>
+  <div>
+    
+    <i class="fa fa-moon theme-toggle" onclick="toggleTheme()"></i>
+  </div>
+</div>
+
+<main style="max-width:1200px;margin:0 auto;padding:24px 16px 60px;">
+
+<button class="filter-toggle" onclick="toggleFilters()">Filters</button>
+
+<div class="layout">
+
+<aside class="filter-sidebar" id="filterSidebar">
+
+  <h3>Filters</h3>
+
+  <div class="filter-group active">
+    <h4 onclick="toggleSection(this)">Search <i class="fa fa-chevron-down"></i></h4>
+    <div class="filter-group-content">
+      <input type="text" id="searchInput">
+    </div>
+  </div>
+
+  <div class="filter-group active">
+    <h4 onclick="toggleSection(this)">Category <i class="fa fa-chevron-down"></i></h4>
+    <div class="filter-group-content checkbox-group">
+      <label><input type="checkbox" value="Dining Table" class="category-filter">Dining Table</label>
+      <label><input type="checkbox" value="Kitchen Furniture" class="category-filter"> Kitchen Furniture</label>
+      <label><input type="checkbox" value="Six Seater table" class="category-filter"> Six Seater table</label>
+      <label><input type="checkbox" value="12 seater table" class="category-filter"> 12 seater table</label>
+    </div>
+  </div>
+
+  <div class="filter-group active">
+    <h4 onclick="toggleSection(this)">Max Price <i class="fa fa-chevron-down"></i></h4>
+    <div class="filter-group-content">
+      <input type="range" id="priceRange" min="0" max="25000" step="500">
+      <div>₹ <span id="priceValue">25000</span></div>
+    </div>
+  </div>
+
+  <div class="filter-group active">
+    <h4 onclick="toggleSection(this)">Rating <i class="fa fa-chevron-down"></i></h4>
+    <div class="filter-group-content">
+      <select id="ratingFilter">
+        <option value="0">All</option>
+        <option value="4">4★ & above</option>
+        <option value="4.5">4.5★ & above</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filter-group active">
+    <h4 onclick="toggleSection(this)">Sort <i class="fa fa-chevron-down"></i></h4>
+    <div class="filter-group-content">
+      <select id="sortPrice">
+        <option value="">None</option>
+        <option value="low">Price Low to High</option>
+        <option value="high">Price High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <button onclick="clearFilters()" style="margin-top:10px;padding:8px;background:#111;color:#fff;border:none;cursor:pointer;">Clear</button>
+
+</aside>
+
+<section style="flex:1;">
+  <div class="product-count" id="productCount">0 Products Found</div>
+
+  <section class="product-grid" id="productGrid">
+
+    <div class="product-card" data-category="Dining Table">
+      <span class="badge sale">SALE</span>
+      <img src="https://i.pinimg.com/736x/97/97/9d/97979d5f67a07cdf865769e61d0aafc6.jpg" class="product-image">
+      <div class="product-body">
+        <div class="product-name">Dining Table</div>
+        <div class="rating">4.5</div>
+      </div>
+      <div class="product-footer">
+        <div class="price-main">₹10000</div>
+        <div class="actions">
+          <button onclick="addToCart('Dining Table',10000)">Cart</button>
+          <button onclick="addToWishlist('Dining Table',10000)">Wishlist</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Kitchen Furniture">
+      <span class="badge new">NEW</span>
+      <img src="https://i.pinimg.com/1200x/8b/af/1d/8baf1db0c7aad7de35d1c8b0ca73d4bf.jpg" class="product-image">
+      <div class="product-body">
+        <div class="product-name">Kitchen Furniture</div>
+        <div class="rating">4.4</div>
+      </div>
+      <div class="product-footer">
+        <div class="price-main">₹999</div>
+        <div class="actions">
+          <button onclick="addToCart('Kitchen Furniture',999)">Cart</button>
+          <button onclick="addToWishlist('Kitchen Furniture',999)">Wishlist</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Six Seater table">
+      <img src="https://i.pinimg.com/1200x/a1/31/ef/a131efb83130f1b5b230013fc652aa9c.jpg" class="product-image">
+      <div class="product-body">
+        <div class="product-name">Six Seater table</div>
+        <div class="rating">4.2</div>
+      </div>
+      <div class="product-footer">
+        <div class="price-main">₹2999</div>
+        <div class="actions">
+          <button onclick="addToCart('Six Seater table',2999)">Cart</button>
+          <button onclick="addToWishlist('Six Seater table',2999)">Wishlist</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="12 seater table">
+      <img src="https://i.pinimg.com/736x/98/a5/bf/98a5bf4d0aa4959c8940222f22e8720d.jpg" class="product-image">
+      <div class="product-body">
+        <div class="product-name">12 seater table</div>
+        <div class="rating">4.7</div>
+      </div>
+      <div class="product-footer">
+        <div class="price-main">₹1299</div>
+        <div class="actions">
+          <button onclick="addToCart('2 seater table',1299)">Cart</button>
+          <button onclick="addToWishlist('2 seater table',1299)">Wishlist</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</section>
+</div>
+</main>
+
+<script>
+const products = document.querySelectorAll(".product-card");
+const searchInput = document.getElementById("searchInput");
+const priceRange = document.getElementById("priceRange");
+const priceValue = document.getElementById("priceValue");
+const ratingFilter = document.getElementById("ratingFilter");
+const sortPrice = document.getElementById("sortPrice");
+const categoryFilters = document.querySelectorAll(".category-filter");
+
+function toggleSection(el){
+  el.parentElement.classList.toggle("active");
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+
+function updateProductCount(){
+  let visible = [...products].filter(p=>p.style.display!=="none").length;
+  document.getElementById("productCount").innerText =
+    visible + " Products Found";
+}
+
+priceRange.value = 25000;
+priceValue.innerText = 25000;
+
+function applyFilters(){
+  let search = searchInput.value.toLowerCase();
+  let maxPrice = parseInt(priceRange.value);
+  let minRating = parseFloat(ratingFilter.value);
+  let selectedCategories = Array.from(categoryFilters)
+    .filter(cb=>cb.checked)
+    .map(cb=>cb.value);
+
+  products.forEach(card=>{
+    let name = card.querySelector(".product-name").innerText.toLowerCase();
+    let price = parseInt(card.querySelector(".price-main").innerText.replace("₹",""));
+    let rating = parseFloat(card.querySelector(".rating").innerText);
+    let category = card.dataset.category;
+
+    let match =
+      name.includes(search) &&
+      price <= maxPrice &&
+      rating >= minRating &&
+      (selectedCategories.length===0 || selectedCategories.includes(category));
+
+    card.style.display = match ? "flex" : "none";
+  });
+
+  if(sortPrice.value){
+    let sorted = Array.from(products).sort((a,b)=>{
+      let aPrice=parseInt(a.querySelector(".price-main").innerText.replace("₹",""));
+      let bPrice=parseInt(b.querySelector(".price-main").innerText.replace("₹",""));
+      return sortPrice.value==="low"?aPrice-bPrice:bPrice-aPrice;
+    });
+    sorted.forEach(card=>document.getElementById("productGrid").appendChild(card));
+  }
+
+  updateProductCount();
+}
+
+function clearFilters(){
+  searchInput.value="";
+  priceRange.value=25000;
+  priceValue.innerText=25000;
+  ratingFilter.value="0";
+  sortPrice.value="";
+  categoryFilters.forEach(cb=>cb.checked=false);
+  applyFilters();
+}
+
+searchInput.oninput=applyFilters;
+priceRange.oninput=function(){
+  priceValue.innerText=this.value;
+  applyFilters();
+};
+ratingFilter.onchange=applyFilters;
+sortPrice.onchange=applyFilters;
+categoryFilters.forEach(cb=>cb.onchange=applyFilters);
+
+function toggleFilters(){
+  document.getElementById("filterSidebar").classList.toggle("active");
+}
+
+/* add to cart / wishlist using localStorage */
+function addToCart(name, price){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({name, price});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart");
+}
+
+function addToWishlist(name, price){
+  let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+  wishlist.push({name, price});
+  localStorage.setItem("wishlist", JSON.stringify(wishlist));
+  alert(name + " added to wishlist");
+}
+
+updateProductCount();
+</script>
+
+</body>
+</html>

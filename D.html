@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indie Decor | Discount Collection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#111;
+  color:#fff;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 70px;
+  background:#111;
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+.count{
+  color:#c9a959;
+  font-weight:600;
+  margin-left:5px;
+}
+
+.nav-icons span{
+  margin-left:30px;
+  cursor:pointer;
+}
+
+.nav-icons span:hover{
+  color:#c9a959;
+}
+
+/* SECTION */
+.section{
+  padding:80px 100px;
+  background:#f8f6f3;
+  color:#333;
+  min-height:100vh;
+}
+
+.section h2{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  margin-bottom:50px;
+}
+
+/* PRODUCTS GRID */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.card h3{
+  margin:15px 0 8px;
+}
+
+.price{
+  margin:10px 0;
+  font-size:18px;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#888;
+  margin-right:8px;
+}
+
+.new-price{
+  color:#c9a959;
+  font-weight:600;
+}
+
+button{
+  padding:8px 14px;
+  margin:6px 4px;
+  border:none;
+  cursor:pointer;
+  border-radius:6px;
+  font-size:14px;
+}
+
+.cart-btn{
+  background:#111;
+  color:#fff;
+}
+
+.wishlist-btn{
+  background:#c9a959;
+  color:#fff;
+}
+
+button:hover{
+  opacity:0.85;
+}
+
+footer{
+  background:#111;
+  text-align:center;
+  padding:20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">INDIE DECOR</div>
+  <div class="nav-icons">
+    <span>
+      Wishlist <span id="wishlist-count" class="count">0</span>
+    </span>
+    <span>
+      Cart <span id="cart-count" class="count">0</span>
+    </span>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🔥 Flat 30% Discount Collection</h2>
+
+  <div class="products">
+
+    <!-- PRODUCT 1 -->
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/df/8b/3e/df8b3e1575f9a0fc01b6d233ab3789b3.jpg">
+      <h3>Luxury Sofa</h3>
+      <div class="price">
+        <span class="old-price">₹50,000</span>
+        <span class="new-price">₹35,000</span>
+      </div>
+      <button class="cart-btn" onclick="addToCart('Luxury Sofa',35000)">Add to Cart</button>
+      <button class="wishlist-btn" onclick="addToWishlist('Luxury Sofa',35000)">Wishlist</button>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/5b/72/63/5b72638ea8b5a3cc55dafd5de32fa4fc.jpg">
+      <h3>Wooden Dining Set</h3>
+      <div class="price">
+        <span class="old-price">₹40,000</span>
+        <span class="new-price">₹28,000</span>
+      </div>
+      <button class="cart-btn" onclick="addToCart('Wooden Dining Set',28000)">Add to Cart</button>
+      <button class="wishlist-btn" onclick="addToWishlist('Wooden Dining Set',28000)">Wishlist</button>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="card">
+      <img src="https://i.pinimg.com/1200x/4a/4f/a0/4a4fa092f88c6fa125e9b5079f9efd62.jpg">
+      <h3>King Size Bed</h3>
+      <div class="price">
+        <span class="old-price">₹60,000</span>
+        <span class="new-price">₹42,000</span>
+      </div>
+      <button class="cart-btn" onclick="addToCart('King Size Bed',42000)">Add to Cart</button>
+      <button class="wishlist-btn" onclick="addToWishlist('King Size Bed',42000)">Wishlist</button>
+    </div>
+
+    <!-- PRODUCT 4 -->
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/1e/35/7e/1e357e2bddd94972e0fa5886806afa64.jpg">
+      <h3>Premium Decor Lamp</h3>
+      <div class="price">
+        <span class="old-price">₹10,000</span>
+        <span class="new-price">₹7,000</span>
+      </div>
+      <button class="cart-btn" onclick="addToCart('Premium Decor Lamp',7000)">Add to Cart</button>
+      <button class="wishlist-btn" onclick="addToWishlist('Premium Decor Lamp',7000)">Wishlist</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 Indie Decor | Premium Discount Sale
+</footer>
+
+<script>
+
+/* LOAD CART & WISHLIST */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+updateCounts();
+
+/* UPDATE COUNTS */
+function updateCounts(){
+  document.getElementById("cart-count").innerText = cart.length;
+  document.getElementById("wishlist-count").innerText = wishlist.length;
+}
+
+/* ADD TO CART */
+function addToCart(name,price){
+  cart.push({name,price});
+  localStorage.setItem("cart",JSON.stringify(cart));
+  updateCounts();
+  alert("Added to Cart!");
+}
+
+/* ADD TO WISHLIST */
+function addToWishlist(name,price){
+  wishlist.push({name,price});
+  localStorage.setItem("wishlist",JSON.stringify(wishlist));
+  updateCounts();
+  alert("Added to Wishlist!");
+}
+
+</script>
+
+</body>
+</html> 

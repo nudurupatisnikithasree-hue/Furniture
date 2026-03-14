@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Philosophy | Indie Decor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+color:#333;
+line-height:1.7;
+background:#fff;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+background:url("pp.png") center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:70px;
+font-weight:500;
+letter-spacing:2px;
+}
+
+/* INTRO */
+
+.intro{
+max-width:900px;
+margin:auto;
+padding:100px 25px;
+text-align:center;
+}
+
+.intro h2{
+font-family:'Playfair Display',serif;
+font-size:42px;
+margin-bottom:20px;
+}
+
+.intro p{
+font-size:18px;
+color:#555;
+}
+
+/* VIDEO SECTION */
+
+.craft-section{
+position:relative;
+height:100vh;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* VIDEO BACKGROUND */
+
+.craft-video{
+position:absolute;
+top:50%;
+left:50%;
+min-width:100%;
+min-height:100%;
+width:auto;
+height:auto;
+transform:translate(-50%, -50%);
+object-fit:cover;
+z-index:-1;
+}
+
+/* DARK OVERLAY */
+
+.craft-section::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(
+to bottom,
+rgba(0,0,0,0.3),
+rgba(0,0,0,0.6)
+);
+}
+
+/* TEXT OVER VIDEO */
+
+.craft-overlay{
+position:relative;
+color:white;
+text-align:center;
+max-width:700px;
+padding:20px;
+z-index:2;
+}
+
+.craft-overlay h2{
+font-family:'Playfair Display',serif;
+font-size:55px;
+letter-spacing:1px;
+margin-bottom:15px;
+}
+
+.craft-overlay p{
+font-size:18px;
+opacity:0.9;
+}
+
+/* SPLIT SECTION */
+
+.split{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:80px;
+padding:110px 10%;
+flex-wrap:wrap;
+}
+
+.split img{
+width:320px;
+max-width:70%;
+border-radius:6px;
+}
+
+.split-text{
+max-width:450px;
+}
+
+.split-text h3{
+font-family:'Playfair Display',serif;
+font-size:36px;
+margin-bottom:15px;
+}
+
+.split-text p{
+font-size:17px;
+color:#555;
+}
+
+/* VALUES */
+
+.values{
+background:#f7f7f7;
+padding:110px 10%;
+display:flex;
+gap:70px;
+justify-content:center;
+flex-wrap:wrap;
+text-align:center;
+}
+
+.value{
+max-width:250px;
+}
+
+.value h4{
+font-family:'Playfair Display',serif;
+font-size:24px;
+margin-bottom:10px;
+}
+
+.value p{
+color:#555;
+}
+.features{
+  display:flex;
+  justify-content:space-between;
+  text-align:center;
+  padding:60px 10%;
+  background:#f5f5f5;
+}
+
+.feature-box{
+  width:30%;
+}
+
+.feature-box img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  margin-bottom:20px;
+  border-radius:6px;
+}
+
+.feature-box h3{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.feature-box p{
+  font-family:'Poppins', sans-serif;
+  color:#555;
+  font-size:16px;
+}
+.archives{
+    background:#f3f3f3;
+    padding:80px 10%;
+    text-align:center;   /* centers heading and text */
+}
+
+.archives h2{
+    font-size:34px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+.archives p{
+    max-width:900px;
+    margin:auto;
+    font-size:18px;
+    line-height:1.7;
+    color:#555;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="hero-content" data-aos="fade-up">
+<h1>Our Philosophy</h1>
+</div>
+</section>
+
+
+<!-- INTRO -->
+
+<section class="intro">
+
+<h2 data-aos="fade-up">Bridging the Past to the Future</h2>
+
+<p data-aos="fade-up" data-aos-delay="200">
+At Indie Decor, we believe furniture should tell a story. Our philosophy blends
+timeless craftsmanship with modern innovation, creating spaces that feel warm,
+elegant and meaningful.
+</p>
+
+</section>
+
+
+<!-- VIDEO BACKGROUND SECTION -->
+
+<section class="craft-section">
+
+<video autoplay muted loop playsinline class="craft-video">
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<div class="craft-overlay" data-aos="fade-up">
+
+<h2>Timeless Craftsmanship</h2>
+
+<p>
+Our artisans transform raw materials into timeless designs,
+combining traditional techniques with modern innovation.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- SPLIT SECTION -->
+
+<section class="split">
+
+<div class="split-text" data-aos="fade-right">
+
+<h3>Modern Living</h3>
+
+<p>
+We blend classic design with contemporary comfort to create furniture
+that fits seamlessly into modern homes.
+</p>
+
+</div>
+
+<img src="https://i.pinimg.com/736x/f4/4e/3a/f44e3a20ddcbaeab24ad5e698e64d0e7.jpg"
+data-aos="fade-left">
+
+</section>
+
+<section class="archives">
+    <h2>ARCHIVES</h2>
+    <p>
+        Discover the various activities and achievements of Indie Decor,
+        where the properties of natural materials blend with traditional
+        Indian aesthetics to be reborn in contemporary design.
+        Through this, you can gain a deeper understanding of the profound
+        values and vision Indie Decor pursues in relation to traditional
+        Indian culture.
+    </p>
+</section>
+<!-- VALUES -->
+
+<section class="values">
+<section class="features">
+
+  <div class="feature-box">
+    <img src="https://i.pinimg.com/1200x/86/ab/a2/86aba2b6f96eef68e17440a86a253eaa.jpg" alt="Craftsmanship">
+    <h3>Craftsmanship</h3>
+    <p>Precision and dedication in every detail.</p>
+  </div>
+
+  <div class="feature-box">
+    <img src="https://i.pinimg.com/1200x/f0/41/e9/f041e95d007bebd994712da55307e202.jpg" alt="Design">
+    <h3>Design</h3>
+    <p>Elegant designs that never go out of style.</p>
+  </div>
+
+  <div class="feature-box">
+    <img src="https://i.pinimg.com/736x/ea/ba/9d/eaba9d48826478c76c95d4bc0c89e8fc.jpg" alt="Sustainability">
+    <h3>Sustainability</h3>
+    <p>Respecting nature through responsible materials.</p>
+  </div>
+
+</section>
+
+</section>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init({
+duration:1000,
+once:true
+});
+</script>
+
+</body>
+</html>

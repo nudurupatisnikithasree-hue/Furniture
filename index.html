@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indie Decor | Luxury Living</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+  position:relative;   /* instead of absolute/fixed */
+  width:100%;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 70px;
+  background:#111;     /* dark background so icons visible */
+  z-index:2000;
+  background:#000;
+border-bottom:1px solid #222;
+}
+.navbar.scrolled{
+  box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  letter-spacing:3px;
+  font-weight:700;
+  color: #fff;
+}
+
+/* COUNT STYLE */
+.count{
+  color:#c9a959;
+  font-weight:600;
+  margin-left:4px;
+}
+.nav-icons{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  font-size:15px;
+}
+
+.nav-icons span{
+  
+  cursor:pointer;
+  transition:0.3s;
+}
+.nav-icons span:hover{
+  color:#c9a959;
+}
+
+.nav-search{
+  display:inline-block;
+  margin-left:30px;
+}
+
+.nav-search input{
+  padding:7px 14px;
+  border-radius:25px;
+  border:none;
+  outline:none;
+  font-size:14px;
+  width:180px;
+}
+
+.nav-icons span:hover{
+  color:#c9a959;
+}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  top:0;
+  right:-400px;
+  width:350px;
+  height:100%;
+  background:#fff;
+  color:#000;
+  padding:20px;
+  transition:0.4s;
+  overflow-y:auto;
+  z-index:2000;
+}
+
+.sidebar.active{
+  right:0;
+}
+
+.sidebar h2{
+  margin-bottom:20px;
+}
+
+.item{
+  border-bottom:1px solid #ddd;
+  padding:10px 0;
+}
+
+.item button{
+  background:red;
+  color:#fff;
+  border:none;
+  padding:4px 8px;
+  cursor:pointer;
+  margin-top:5px;
+}
+
+.total{
+  margin-top:15px;
+  font-weight:bold;
+}
+
+.buy-btn{
+  width:100%;
+  margin-top:15px;
+  padding:10px;
+  background:#111;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+/* coupon section */
+.coupon-section{
+  margin-top:15px;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:14px;
+}
+.coupon-section input{
+  width:100%;
+  padding:6px 8px;
+  margin-top:6px;
+  border-radius:4px;
+  border:1px solid #ccc;
+  outline:none;
+}
+.coupon-section button{
+  margin-top:8px;
+  padding:6px 10px;
+  background:#111;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-size:13px;
+}
+
+/* previous orders */
+.previous-orders{
+  margin-top:25px;
+  font-size:14px;
+}
+.previous-orders h3{
+  margin-bottom:8px;
+}
+
+/* HERO SLIDER */
+.slider{
+  position:relative;
+  height:90vh;
+  overflow:hidden;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center bottom;
+  opacity:0;
+  transition:opacity 1.2s ease-in-out;
+  background-color:#111;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+.overlay{
+  position:absolute;
+  bottom:12%;
+  left:8%;
+  max-width:600px;
+}
+
+.overlay h1{
+  font-family:'Playfair Display',serif;
+  font-size:50px;
+  margin-bottom:15px;
+}
+
+.overlay p{
+  font-size:18px;
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(255,255,255,0.15);
+  border:none;
+  font-size:28px;
+  padding:10px 16px;
+  cursor:pointer;
+  color:#fff;
+}
+
+.prev{ left:30px; }
+.next{ right:30px; }
+
+.dots{
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.dot{
+  height:10px;
+  width:10px;
+  margin:0 6px;
+  background:#555;
+  border-radius:50%;
+  display:inline-block;
+  cursor:pointer;
+}
+
+.dot.active{
+  background:#c9a959;
+}
+
+/* SECTION */
+.section{
+  padding:80px 100px;
+  background:#f8f6f3;
+  color:#333;
+}
+
+.section h2{
+  font-family:'Playfair Display',serif;
+  text-align:center;
+  font-size:34px;
+  margin-bottom:50px;
+}
+
+.collections{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.collection-card{
+  border-radius:12px;
+  text-align:center;
+}
+
+.collection-card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.collection-card span{
+  display:block;
+  margin-top:15px;
+  font-weight:600;
+  color:#333;
+}
+
+/* DISCOUNT */
+.discount{
+  background:#1a1a1a;
+  color:#fff;
+  text-align:center;
+  padding:70px 20px;
+}
+
+.discount h2{
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  color: #fff;
+  margin-bottom:15px;
+}
+
+/* CONTACT */
+.contact-section{
+  padding:80px 100px;
+  background:#f8f6f3;
+  color:#333;
+}
+
+.contact-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.contact-card{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,0.05);
+}
+
+/* reviews cards */
+.review-card{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.05);
+  text-align:left;
+  font-size:14px;
+}
+.review-card h4{
+  margin-bottom:6px;
+  font-size:16px;
+}
+.review-card small{
+  color:#777;
+}
+
+/* review form card */
+.review-form-card{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.05);
+  text-align:left;
+  font-size:14px;
+}
+.review-form-card textarea{
+  width:100%;
+  min-height:80px;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  resize:vertical;
+  outline:none;
+}
+.review-form-card input{
+  width:100%;
+  padding:6px 8px;
+  margin-top:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  outline:none;
+}
+.review-form-card button{
+  margin-top:10px;
+  padding:8px 12px;
+  background:#111;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-size:13px;
+}
+
+footer{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:25px;
+}
+/* PHILOSOPHY BANNER */
+.philosophy-banner{
+width:100%;
+height:520px;
+margin-top:80px;
+background-image:url("https://i.pinimg.com/1200x/0a/93/bf/0a93bfc428b650844938e0777cf69592.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.philosophy-banner::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.35);
+}
+
+.philosophy-content{
+position:relative;
+text-align:center;
+color:white;
+}
+
+.philosophy-content h2{
+font-size:48px;
+font-family:'Playfair Display', serif;
+margin-bottom:25px;
+}
+
+.philosophy-content span{
+font-style:italic;
+}
+
+.learn-btn{
+display:inline-block;
+padding:12px 32px;
+border:1px solid white;
+color:white;
+text-decoration:none;
+font-size:16px;
+transition:0.35s;
+}
+
+.learn-btn:hover{
+background:white;
+color:black;
+transform:scale(1.05);
+}
+.search-suggestions{
+  position:absolute;
+  background:white;
+  color:black;
+  width:200px;
+  border-radius:8px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  margin-top:5px;
+}
+
+.search-suggestions div{
+  padding:8px;
+  cursor:pointer;
+}
+
+.search-suggestions div:hover{
+  background:#f2f2f2;
+}
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+}
+html{
+  scroll-behavior:smooth;
+}
+body.dark{
+  background:#111;
+  color:#fff;
+}
+
+body.dark .section,
+body.dark .contact-section{
+  background:#1a1a1a;
+  color:#fff;
+}
+
+body.dark .contact-card,
+body.dark .review-card,
+body.dark .review-form-card{
+  background:#222;
+  color:#fff;
+}
+
+body.dark .collection-card span{
+  color:#fff;
+}
+.collection-card{
+  overflow:hidden;
+  border-radius:12px;
+}
+
+.collection-card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:12px;
+  transition:0.5s;
+}
+
+.collection-card:hover img{
+  transform:scale(1.08);
+}
+.stars{
+  font-size:22px;
+  margin-bottom:10px;
+  cursor:pointer;
+}
+
+.stars span{
+  opacity:0.4;
+  transition:0.3s;
+}
+
+.stars span.active{
+  opacity:1;
+}
+.tracking-bar{
+  display:flex;
+  gap:10px;
+  margin-top:6px;
+}
+
+.step{
+  padding:4px 8px;
+  border-radius:6px;
+  background:#ddd;
+  font-size:12px;
+}
+
+.step.active{
+  background:#c9a959;
+  color:white;
+}
+body{
+  background:#ffffff;
+  color:#fff;
+  overflow-x:hidden;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+footer{
+  margin-top:auto;
+}
+.sidebar{
+  box-shadow:-5px 0 20px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  
+  <div class="logo">INDIE DECOR</div>
+  <div class="nav-icons">
+    <span id="userEmail"></span>
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchRedirect(event)">
+      <div id="searchSuggestions" class="search-suggestions"></div>
+    </div>
+    <span onclick="openWishlist()">
+      Wishlist <span id="wishlist-count" class="count">0</span>
+    </span>
+    <span onclick="openCart()">
+      Cart <span id="cart-count" class="count">0</span>
+    </span>
+    <button onclick="toggleDarkMode()">🌙</button>
+    <span onclick="window.location.href='login.html'">
+Login
+</span>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="sidebar" id="cartSidebar">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <div class="total" id="cartTotal"></div>
+
+  <!-- coupon option in payment section -->
+  <div class="coupon-section">
+    <strong>Apply Coupon</strong>
+    <p style="margin-top:4px;">Use HDFC card to get 10% discount (code: HDFC10)</p>
+    <input type="text" id="couponCode" placeholder="Enter coupon code">
+    <button onclick="applyCoupon()">Apply</button>
+    <div id="couponMessage" style="margin-top:6px;font-size:12px;color:green;"></div>
+  </div>
+
+  <button class="buy-btn" onclick="buyNow()">Buy Now</button>
+
+  <!-- previous orders section -->
+  <div class="previous-orders" id="previousOrders">
+    <h3>Previous Orders</h3>
+    <div id="previousOrdersList"></div>
+  </div>
+</div>
+
+<!-- WISHLIST SIDEBAR -->
+<div class="sidebar" id="wishlistSidebar">
+  <h2>Your Wishlist</h2>
+  <div id="wishlistItems"></div>
+</div>
+
+<!-- HERO SLIDER -->
+<div class="slider">
+
+  <div class="slide active" style="background-image:url('https://i.pinimg.com/736x/df/8b/3e/df8b3e1575f9a0fc01b6d233ab3789b3.jpg');">
+    <div class="overlay">
+      <h1>Traditional Living</h1>
+      <p>Crafted elegance for traditional furniture.</p>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('https://i.pinimg.com/736x/4e/89/1f/4e891f1e2b071bed726d030a0b884900.jpg');">
+    <div class="overlay">
+      <h1>Premium Living</h1>
+      <p>Experience timeless sophistication.</p>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('https://i.pinimg.com/1200x/2a/12/9c/2a129ce80421a133b0f4233630f304e1.jpg');">
+    <div class="overlay">
+      <h1>Modern Living</h1>
+      <p>Elegance for modern furniture.</p>
+    </div>
+  </div>
+
+  <button class="arrow prev" onclick="changeSlide(-1)">❮</button>
+  <button class="arrow next" onclick="changeSlide(1)">❯</button>
+
+  <div class="dots">
+    <span class="dot active" onclick="currentSlide(0)"></span>
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<div class="section" data-aos="fade-up">
+  <h2>Explore Collections</h2>
+  <div class="collections">
+
+    <a href="liv.html" class="collection-card">
+      <img src="https://i.pinimg.com/1200x/5c/19/f6/5c19f6d34c7f973697bf07378cd905b6.jpg">
+      <span>Living Room</span>
+    </a>
+
+    <a href="dining.html" class="collection-card">
+      <img src="https://i.pinimg.com/736x/5b/72/63/5b72638ea8b5a3cc55dafd5de32fa4fc.jpg">
+      <span>Dining</span>
+    </a>
+
+    <a href="bedroom.html" class="collection-card">
+      <img src="https://i.pinimg.com/1200x/4a/4f/a0/4a4fa092f88c6fa125e9b5079f9efd62.jpg">
+      <span>Bedroom</span>
+    </a>
+
+    <a href="decor.html" class="collection-card">
+      <img src="https://i.pinimg.com/736x/1e/35/7e/1e357e2bddd94972e0fa5886806afa64.jpg">
+      <span>Decor</span>
+    </a>
+
+  </div>
+</div>
+
+<!-- DISCOUNT -->
+<div class="discount">
+  <a href="D.html">
+  <h2>Flat 30% Off</h2>
+  <p>Limited Time Premium Collection Sale</p>
+  <button>Shop Now</button>
+  </a>
+</div>
+<!--PHILOSOPHY-->
+<section class="philosophy-banner" data-aos="zoom-in">
+<div class="philosophy-content">
+<h2>Bridging the <span>Past</span>,<br>to the <span>Future</span></h2>
+<a href="philosophy.html" class="learn-btn">Learn Our Philosophy</a>
+</div>
+</section>
+
+<!-- CONTACT + REVIEWS -->
+<div class="contact-section" data-aos="fade-up">
+  <div class="contact-cards">
+    <div class="contact-card">
+      <h3>Email & Phone</h3>
+      <p>support@indiedecor.com
+        <br>
+<b>💬DESCRIPTION:</b><br>
+One of the well-known Furniture Stores in Hyderabad. Considering our client’s needs and demands, they provide furniture and wooden decors on a budget without compromising on the quality.... 
+<br>
+<b>👍SPECIALITY:</b><br>
+Recliner, Sofa, Bed, Mattress, Dining Furniture, Coffee Table, Tv Unit, Wardrobe, Office Furniture, Home Décor.
+<br>
+<b>⌚TIMING for offline store:</b><br>
+Sun, Sat : 11:30 am - 9:30 pm
+Rest all Days : 12 pm - 9 pm
+      </p>
+      <p>+91 98765 43210</p>
+    </div>
+    <div class="contact-card">
+  <h3>Location</h3>
+  <p>Hyderabad, India</p>
+
+  <!-- Map -->
+  <div style="margin-top:10px; border-radius:12px; overflow:hidden;">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.445341431283!2d78.476681!3d17.385044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99d9f5f8c2fb%3A0x5a0a4d0e0b3b0b3b!2sHyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000"
+      width="100%"
+      height="200"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+<div class="review-form-card">
+  <h3>Write a Review</h3>
+
+  <div class="stars" id="ratingStars">
+    <span onclick="setRating(1)">⭐</span>
+    <span onclick="setRating(2)">⭐</span>
+    <span onclick="setRating(3)">⭐</span>
+    <span onclick="setRating(4)">⭐</span>
+    <span onclick="setRating(5)">⭐</span>
+  </div>
+
+  <textarea id="reviewText" placeholder="Share your experience..."></textarea>
+
+  <input type="text" id="reviewName" placeholder="Your name (optional)">
+
+  <button onclick="submitReview()">Submit Review</button>
+
+  <div id="reviewStatus"></div>
+</div>
+  </div>
+
+<div id="quickViewModal" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+z-index:3000;
+">
+
+  <div style="
+  background:#fff;
+  color:#000;
+  padding:30px;
+  border-radius:10px;
+  width:400px;
+  text-align:center;
+  ">
+
+    <h2>Indie Decor</h2>
+    <p>Explore our premium furniture collections.</p>
+
+    <img src="https://i.pinimg.com/736x/df/8b/3e/df8b3e1575f9a0fc01b6d233ab3789b3.jpg"
+    style="width:100%; border-radius:8px; margin:15px 0;">
+
+    <button onclick="closeQuickView()">Close</button>
+
+  </div>
+</div>
+<div id="toast" style="
+position:fixed;
+bottom:30px;
+right:30px;
+background:#111;
+color:#fff;
+padding:12px 20px;
+border-radius:8px;
+opacity:0;
+transition:0.4s;
+z-index:5000;
+">
+Message
+</div>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+  duration:1000
+});
+</script>
+<footer>
+  © 2026 Indie Decor | Crafted with Elegance
+</footer>
+<script>
+  if(localStorage.getItem("isLoggedIn") !== "true"){
+  window.location.href = "login.html";
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+function logout(){
+  localStorage.removeItem("isLoggedIn");
+  localStorage.removeItem("loggedInEmail");
+  window.location.href="login.html";
+}
+document.getElementById("userEmail").innerText =
+"Hello, " + localStorage.getItem("loggedInEmail");
+/* SLIDER */
+let slides = document.querySelectorAll(".slide");
+let dots = document.querySelectorAll(".dot");
+let index = 0;
+
+function showSlide(i){
+  slides.forEach(slide => slide.classList.remove("active"));
+  dots.forEach(dot => dot.classList.remove("active"));
+  slides[i].classList.add("active");
+  dots[i].classList.add("active");
+}
+
+function changeSlide(n){
+  index += n;
+  if(index >= slides.length) index = 0;
+  if(index < 0) index = slides.length - 1;
+  showSlide(index);
+}
+
+function currentSlide(n){
+  index = n;
+  showSlide(index);
+}
+
+setInterval(()=>{ changeSlide(1); },6000);
+
+/* CART & WISHLIST */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+let orders = JSON.parse(localStorage.getItem("orders")) || []; // previous orders
+let appliedCoupon = localStorage.getItem("coupon") || null;
+
+function updateCounts(){
+  document.getElementById("cart-count").innerText = cart.length;
+  document.getElementById("wishlist-count").innerText = wishlist.length;
+}
+updateCounts();
+
+/* SIDEBARS */
+window.openCart = function(){
+  document.getElementById("cartSidebar").classList.add("active");
+  displayCart();
+  displayPreviousOrders();
+}
+
+window.openWishlist = function(){
+  document.getElementById("wishlistSidebar").classList.add("active");
+  displayWishlist();
+}
+
+/* CLOSE WHEN CLICK OUTSIDE */
+window.onclick = function(e){
+  if(e.target.classList.contains("sidebar")){
+    e.target.classList.remove("active");
+  }
+let modal = document.getElementById("quickViewModal");
+  if(e.target === modal){
+    modal.style.display="none";
+  }
+
+}
+
+/* DISPLAY CART */
+function calculateTotal(){
+  let total = 0;
+  cart.forEach(item => total += item.price);
+  if(appliedCoupon === "HDFC10"){
+    total = Math.round(total * 0.9); // 10% discount
+  }
+  return total;
+}
+
+function displayCart(){
+  let container = document.getElementById("cartItems");
+  container.innerHTML="";
+  let totalBefore = 0;
+
+  cart.forEach((item,index)=>{
+    totalBefore += item.price;
+    container.innerHTML += `
+      <div class="item">
+        ${item.name} - ₹${item.price}
+        <br>
+        <button onclick="removeCart(${index})">Remove</button>
+      </div>
+    `;
+  });
+
+  let total = calculateTotal();
+  let totalText = "Total: ₹" + total;
+  if(appliedCoupon === "HDFC10" && cart.length > 0){
+    totalText += ` (HDFC10 applied)`;
+  }
+  document.getElementById("cartTotal").innerText = totalText;
+}
+
+/* DISPLAY WISHLIST */
+function displayWishlist(){
+  let container = document.getElementById("wishlistItems");
+  container.innerHTML="";
+
+  wishlist.forEach((item,index)=>{
+    container.innerHTML += `
+      <div class="item">
+        ${item.name} - ₹${item.price}
+        <br>
+        <button onclick="removeWishlist(${index})">Remove</button>
+      </div>
+    `;
+  });
+}
+
+/* REMOVE */
+window.removeCart = function(i){
+  cart.splice(i,1);
+  localStorage.setItem("cart",JSON.stringify(cart));
+  updateCounts();
+  displayCart();
+}
+
+window.removeWishlist = function(i){
+  wishlist.splice(i,1);
+  localStorage.setItem("wishlist",JSON.stringify(wishlist));
+  updateCounts();
+  displayWishlist();
+}
+
+/* APPLY COUPON */
+window.applyCoupon = function(){
+  const code = document.getElementById("couponCode").value.trim().toUpperCase();
+  const msg = document.getElementById("couponMessage");
+  if(code === "HDFC10"){
+    appliedCoupon = "HDFC10";
+    localStorage.setItem("coupon","HDFC10");
+    msg.style.color = "green";
+    msg.innerText = "Coupon applied: 10% discount with HDFC card.";
+  }else if(code === ""){
+    appliedCoupon = null;
+    localStorage.removeItem("coupon");
+    msg.style.color = "black";
+    msg.innerText = "Coupon cleared.";
+  }else{
+    msg.style.color = "red";
+    msg.innerText = "Invalid coupon code.";
+    return;
+  }
+  displayCart();
+}
+
+/* BUY -> go to checkout where Place Order will be */
+window.buyNow = function(){
+  if(cart.length === 0){
+    showToast("Cart is empty!");
+  }else{
+    window.location.href = "checkout.html";
+  }
+}
+
+/*
+On checkout.html you can:
+- read cart and coupon from localStorage,
+- on Place Order:
+   - create order object with:
+       items, totalAmount, deliveryDate, trackingStatus
+   - push into 'orders' array and save to localStorage
+   - clear cart and coupon
+*/
+
+/* PREVIOUS ORDERS DISPLAY */
+window. displayPreviousOrders= function(){
+  let list = document.getElementById("previousOrdersList");
+  orders = JSON.parse(localStorage.getItem("orders")) || [];
+  list.innerHTML = "";
+  if(orders.length === 0){
+    list.innerHTML = "<p>No previous orders.</p>";
+    return;
+  }
+  orders.slice().reverse().forEach(order=>{
+    const date = order.date || "";
+    const delivery = order.deliveryDate || "Not available";
+    const status = order.trackingStatus || "Processing";
+    const amount = order.total || 0;
+    const itemsText = (order.items || []).map(i=>i.name).join(", ");
+    const div = document.createElement("div");
+    div.style.borderTop = "1px solid #eee";
+    div.style.padding = "8px 0";
+    div.innerHTML = `
+      <strong>Order on ${date}</strong><br>
+      Items: ${itemsText}<br>
+      Amount: ₹${amount}<br>
+      Delivery: ${delivery}<br>
+      Tracking: ${status}
+    `;
+    list.appendChild(div);
+  });
+}
+
+/* REVIEWS: store only in local storage for now */
+document.submitReview=function(){
+  const text = document.getElementById("reviewText").value.trim();
+  const name = document.getElementById("reviewName").value.trim() || "Anonymous";
+  const status = document.getElementById("reviewStatus");
+
+  if(text === ""){
+    status.style.color = "red";
+    status.innerText = "Please write a review.";
+    return;
+  }
+
+  const savedReviews = JSON.parse(localStorage.getItem("userReviews") || "[]");
+  savedReviews.push({ name, text, date: new Date().toLocaleString() });
+  localStorage.setItem("userReviews", JSON.stringify(savedReviews));
+
+  document.getElementById("reviewText").value = "";
+  document.getElementById("reviewName").value = "";
+  status.style.color = "green";
+  status.innerText = "Thank you! Your review has been saved.";
+}
+function searchRedirect(e){
+  if(e.key === "Enter"){
+    let query = document.getElementById("searchInput").value.toLowerCase();
+
+    if(query.includes("bed")){
+      window.location.href = "bedroom.html";
+    }
+    else if(query.includes("sofa") || query.includes("living")){
+      window.location.href = "liv.html";
+    }
+    else if(query.includes("dining") || query.includes("table")){
+      window.location.href = "dining.html";
+    }
+    else if(query.includes("decor")){
+      window.location.href = "decor.html";
+    }
+    else{
+      alert("No matching products found.");
+    }
+  }
+}
+const products = [
+  {name:"Bed", link:"bedroom.html"},
+  {name:"Bedroom", link:"bedroom.html"},
+  {name:"Sofa", link:"liv.html"},
+  {name:"Living Room", link:"liv.html"},
+  {name:"Dining Table", link:"dining.html"},
+  {name:"Decor", link:"decor.html"}
+];
+
+document.getElementById("searchInput").addEventListener("input", function(){
+  let query = this.value.toLowerCase();
+  let suggestions = document.getElementById("searchSuggestions");
+  suggestions.innerHTML="";
+
+  if(query.length === 0) return;
+
+  products.forEach(p=>{
+    if(p.name.toLowerCase().includes(query)){
+      let div=document.createElement("div");
+      div.innerText=p.name;
+      div.onclick=()=>window.location.href=p.link;
+      suggestions.appendChild(div);
+    }
+  });
+});
+window.toggleDarkMode = function(){
+  document.body.classList.toggle("dark");
+}
+function openQuickView(){
+  document.getElementById("quickViewModal").style.display="flex";
+}
+
+function closeQuickView(){
+  document.getElementById("quickViewModal").style.display="none";
+}
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.innerText = message;
+  toast.style.opacity = "1";
+
+  setTimeout(()=>{
+    toast.style.opacity = "0";
+  },3000);
+}
+window.addEventListener("scroll", function(){
+  let navbar = document.querySelector(".navbar");
+
+  if(window.scrollY > 50){
+    navbar.classList.add("scrolled");
+  }else{
+    navbar.classList.remove("scrolled");
+  }
+});
+setTimeout(function(){
+  document.getElementById("quickViewModal").style.display="flex";
+},5000);
+
+let rating = 0;
+
+function setRating(value){
+  rating = value;
+
+  let stars = document.querySelectorAll("#ratingStars span");
+
+  stars.forEach((star,index)=>{
+    if(index < value){
+      star.classList.add("active");
+    }else{
+      star.classList.remove("active");
+    }
+  });
+}
+function submitReview(){
+  const text = document.getElementById("reviewText").value.trim();
+  const name = document.getElementById("reviewName").value.trim() || "Anonymous";
+  const status = document.getElementById("reviewStatus");
+
+  if(text === "" || rating === 0){
+    status.style.color="red";
+    status.innerText="Please add review and rating.";
+    return;
+  }
+
+  const savedReviews = JSON.parse(localStorage.getItem("userReviews") || "[]");
+
+  savedReviews.push({
+    name,
+    text,
+    rating,
+    date:new Date().toLocaleString()
+  });
+
+  localStorage.setItem("userReviews", JSON.stringify(savedReviews));
+
+  status.style.color="green";
+  status.innerText="Review submitted successfully!";
+}
+
+});
+</script>
+
+</body>
+</html> 
